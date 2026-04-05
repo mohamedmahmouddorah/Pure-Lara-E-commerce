@@ -53,7 +53,7 @@
                     <tr>
                         <td class="ps-4">
                             <div class="d-flex align-items-center gap-3">
-                                 <img src="{{ $p->image ? asset('uploads/' . $p->image) : 'https://via.placeholder.com/60' }}"
+                                 <img src="{{ env('SHARED_UPLOADS_URL') }}/{{ $p->image }}" alt="{{ e($p->name) }}"
 
                                              class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
 

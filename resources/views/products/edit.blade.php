@@ -50,7 +50,7 @@
                         <div class="col-md-12">
                             <label class="form-label">Replace Image (Optional)</label>
                             <div class="d-flex align-items-center gap-4">
-                                <img src="{{ $product->image ? asset('uploads/' . $product->image) : 'https://via.placeholder.com/100' }}"
+                                <img src="{{ env('SHARED_UPLOADS_URL') }}/{{ $product->image ?: 'https://via.placeholder.com/100' }}" alt="{{ e($product->name) }}"
                                      class="rounded border border-white border-opacity-10" style="width: 100px; height: 100px; object-fit: cover;">
                                 <div class="file-upload-wrapper flex-grow-1 py-4" onclick="document.getElementById('productImage').click()">
                                     <i class="bi bi-cloud-upload upload-icon fs-2"></i>

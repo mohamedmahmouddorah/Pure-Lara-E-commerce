@@ -96,23 +96,22 @@ class ImageValidator
      * Store a validated image and return the filename
      */
     public static function store($file): ?string
-    {
-        $extension = strtolower($file->getClientOriginalExtension());
-        $newFilename = uniqid('prod_', true) . '.' . $extension;
-        $file->move(public_path('uploads'), $newFilename);
-        return $newFilename;
-    }
+{
+    $extension = strtolower($file->getClientOriginalExtension());
+    $newFilename = uniqid('prod_', true) . '.' . $extension;
 
-    /**
-     * Delete a product image
-     */
-    public static function delete(?string $filename): void
-    {
-        if ($filename) {
-            $path = public_path('uploads/' . $filename);
-            if (file_exists($path)) {
-                unlink($path);
-            }
+    $sharedPath = 'C:\\xampp\\htdocs\\PureSoft\\E-commerce\\uploads';
+    $file->move($sharedPath, $newFilename);
+    return $newFilename;
+}
+
+public static function delete(?string $filename): void
+{
+    if ($filename) {
+        $path = 'C:\\xampp\\htdocs\\PureSoft\\E-commerce\\uploads\\' . $filename;
+        if (file_exists($path)) {
+            unlink($path);
         }
     }
+}
 }

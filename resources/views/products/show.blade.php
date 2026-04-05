@@ -9,7 +9,7 @@
         <div class="col-lg-6 animate-fadeIn">
             <div class="product-detail-image">
                 @if($product->image)
-                    <img src="{{ asset('uploads/' . $product->image) }}" alt="{{ e($product->name) }}" class="img-fluid">
+                    <img src="http://localhost/PureSoft/E-commerce/uploads/{{ $p->image }}" alt="{{ e($product->name) }}" class="img-fluid">
                 @else
                     <img src="https://via.placeholder.com/600x600/1e293b/f8fafc?text=No+Image" alt="No Image" class="img-fluid">
                 @endif
@@ -101,7 +101,7 @@
                     <div class="product-card">
                         <div class="product-image-wrapper">
                             @if($rp->image)
-                                <img src="{{ asset('uploads/' . $rp->image) }}" alt="{{ e($rp->name) }}">
+                                <img src="{{ env('SHARED_UPLOADS_URL') }}/{{ $rp->image }}" alt="{{ e($rp->name) }}">
                             @else
                                 <img src="https://via.placeholder.com/400x300/1e293b/f8fafc?text=No+Image" alt="No Image">
                             @endif

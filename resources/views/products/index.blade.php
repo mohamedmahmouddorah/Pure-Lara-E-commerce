@@ -48,7 +48,7 @@
                     <div class="product-card">
                         <div class="product-image-wrapper">
                             @if($p->image)
-                                <img src="{{ asset('uploads/' . $p->image) }}" alt="{{ e($p->name) }}">
+                                <img src="{{ env('SHARED_UPLOADS_URL') }}/{{ $p->image }}" alt="{{ e($p->name) }}">
                             @else
                                 <img src="https://via.placeholder.com/400x300/1e293b/f8fafc?text=No+Image" alt="No Image">
                             @endif
